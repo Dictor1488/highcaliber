@@ -2,7 +2,6 @@
     'use strict';
 
     var root = document.getElementById('main-gun-root');
-    var icon = document.getElementById('main-gun-icon');
     var valueEl = document.getElementById('main-gun-remaining');
     var payload = {};
     var lastPayload = null;
@@ -43,8 +42,7 @@
         if (scale < 0.5) scale = 0.5;
         if (scale > 4.0) scale = 4.0;
         var w = Math.max(1, Math.round(150 * scale));
-        var h = Math.max(1, Math.round(40 * scale));
-        var iconSize = Math.min(h, 56);
+        var h = Math.max(40, Math.round(40 * scale));
         var fontSize = Math.round(21 * scale);
         var key = w + 'x' + h + 'x' + fontSize;
         if (key === lastSize) return true;
@@ -53,8 +51,6 @@
                 viewEnv.resizeViewPx(w, h);
                 root.style.width = w + 'px';
                 root.style.height = h + 'px';
-                icon.style.width = iconSize + 'px';
-                icon.style.height = iconSize + 'px';
                 valueEl.style.fontSize = fontSize + 'px';
                 lastSize = key;
                 sendCmd('onSize', w + 'x' + h + 'x' + w + 'x' + h);
