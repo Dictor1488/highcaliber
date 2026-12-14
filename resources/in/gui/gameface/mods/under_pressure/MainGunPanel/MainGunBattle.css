@@ -9,7 +9,7 @@ html, body {
 #main-gun-root {
     position: relative;
     width: 150px;
-    height: 48px;
+    height: 40px;
     pointer-events: none;
 }
 
@@ -35,8 +35,8 @@ html, body {
 }
 
 #main-gun-icon {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
     flex: 0 0 auto;
     filter: drop-shadow(1px 1px 5px rgba(0, 0, 0, .75));

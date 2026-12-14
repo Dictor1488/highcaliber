@@ -41,9 +41,8 @@
         var scale = Number(payload.scale) || 1;
         if (scale < 0.5) scale = 0.5;
         if (scale > 4.0) scale = 4.0;
-        var iconSize = 48;
-        var w = Math.max(Math.round(150 * scale), iconSize + Math.round((150 - iconSize) * scale));
-        var h = Math.max(iconSize, Math.round(40 * scale));
+        var w = Math.max(1, Math.round(150 * scale));
+        var h = Math.max(40, Math.round(40 * scale));
         var fontSize = Math.round(21 * scale);
         var key = w + 'x' + h + 'x' + fontSize;
         if (key === lastSize) return true;

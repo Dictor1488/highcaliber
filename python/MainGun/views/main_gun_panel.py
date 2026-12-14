@@ -132,8 +132,8 @@ class MainGunPanel(object):
         self._position = [0, 0]
         self._positionChanged = False
         self._scaleFactor = 1.0
-        self._size = (150, 48)
-        self._panelSize = (150, 48)
+        self._size = (150, 40)
+        self._panelSize = (150, 40)
         self._viewSizeReported = False
         self._guiResetterBound = False
         self._resizeCallbackID = None
