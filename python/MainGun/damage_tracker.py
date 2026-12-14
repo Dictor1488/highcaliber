@@ -475,8 +475,8 @@ class DamageTracker(object):
         remaining = max(0, int(self._need) - int(self._current))
         completed = self._need > 0 and self._current >= self._need
         leader = self._isTeamDamageLeader()
-        obtained = bool(completed and leader)
         failed = self._isFailed()
+        obtained = bool(completed and leader and not failed)
         snapshot = (int(self._current), int(self._need), bool(completed), bool(leader), bool(obtained), bool(self._playerDead), bool(failed))
         if snapshot == self._lastPublished: return
         self._lastPublished = snapshot

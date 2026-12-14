@@ -2,6 +2,7 @@
     'use strict';
 
     var root = document.getElementById('main-gun-root');
+    var icon = document.getElementById('main-gun-icon');
     var valueEl = document.getElementById('main-gun-remaining');
     var payload = {};
     var lastPayload = null;
@@ -43,14 +44,20 @@
         if (scale > 4.0) scale = 4.0;
         var w = Math.max(1, Math.round(150 * scale));
         var h = Math.max(1, Math.round(40 * scale));
-        var key = w + 'x' + h + 'x' + w + 'x' + h;
+        var iconSize = Math.min(h, 56);
+        var fontSize = Math.round(21 * scale);
+        var key = w + 'x' + h + 'x' + fontSize;
         if (key === lastSize) return true;
         try {
             if (window.viewEnv && typeof viewEnv.resizeViewPx === 'function') {
                 viewEnv.resizeViewPx(w, h);
-                root.style.transform = 'scale(' + scale + ')';
+                root.style.width = w + 'px';
+                root.style.height = h + 'px';
+                icon.style.width = iconSize + 'px';
+                icon.style.height = iconSize + 'px';
+                valueEl.style.fontSize = fontSize + 'px';
                 lastSize = key;
-                sendCmd('onSize', key);
+                sendCmd('onSize', w + 'x' + h + 'x' + w + 'x' + h);
                 return true;
             }
         } catch (e) {
@@ -67,8 +74,7 @@
         var l10n = payload.l10n || {};
         var visible = payload.visible === true;
         var editing = payload.editing === true;
-        var obtained = !!state.mainGunObtained;
-        var failed = !!state.failed && !obtained;
+        var failed = !!state.failed;
         var remaining = Math.max(0, parseInt(state.remaining, 10) || 0);
 
         if (root) {
@@ -77,12 +83,12 @@
         }
         if (!valueEl) return;
 
-        if (obtained) {
-            valueEl.textContent = l10n.done || 'Done!';
-            valueEl.style.color = '#60FF00';
-        } else if (failed) {
+        if (failed) {
             valueEl.textContent = l10n.wasted || 'Wasted!';
             valueEl.style.color = '#FE0E00';
+        } else if (state.mainGunObtained) {
+            valueEl.textContent = l10n.done || 'Done!';
+            valueEl.style.color = '#60FF00';
         } else {
             valueEl.textContent = String(remaining);
             valueEl.style.color = '#F8F400';
