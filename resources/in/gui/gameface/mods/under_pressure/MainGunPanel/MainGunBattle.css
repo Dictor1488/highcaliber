@@ -39,6 +39,7 @@ html, body {
     height: 40px;
     object-fit: contain;
     flex: 0 0 auto;
+    filter: drop-shadow(1px 1px 5px rgba(0, 0, 0, .75));
 }
 
 #main-gun-remaining {
